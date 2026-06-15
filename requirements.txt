@@ -1,0 +1,35 @@
+# local-jarvis — complete dependency set (text + voice mode).
+#
+# Install everything:
+#     pip install -r requirements.txt
+#
+# Note on torch/torchaudio: the default PyPI build is CPU-only on Windows, which
+# is fine for this project. For an NVIDIA GPU, install the CUDA build instead:
+#     pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# --- Core agent (text mode) ---------------------------------------------------
+groq                 # Groq LLM client (OpenAI-compatible, llama-3.3-70b)
+chromadb             # local persistent vector store for conversation memory
+python-dotenv        # load API keys / config from .env
+requests             # weather tool (wttr.in)
+psutil               # system_info tool (CPU / memory / battery)
+numpy                # audio buffers + array handling
+
+# --- Wake word ----------------------------------------------------------------
+openwakeword         # local "hey_jarvis" detection (no API key)
+
+# --- Speech-to-text -----------------------------------------------------------
+faster-whisper       # CTranslate2 Whisper (local, GPU optional)
+
+# --- Voice activity detection -------------------------------------------------
+torch                # runs the Silero VAD model
+torchaudio           # required by the Silero VAD torch.hub load
+silero-vad           # Silero VAD model package
+
+# --- Text-to-speech -----------------------------------------------------------
+piper-tts            # local offline TTS (default backend)
+edge-tts             # online neural TTS (en-GB-RyanNeural), no API key
+av                   # PyAV — decodes edge-tts MP3 chunks to PCM
+
+# --- Audio I/O ----------------------------------------------------------------
+sounddevice          # microphone capture + speaker playback (PortAudio)

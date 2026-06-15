@@ -1,0 +1,29 @@
+# Audio / voice-mode dependencies for local-jarvis.
+# Install on top of the project's root requirements.txt:
+#     pip install -r audio/requirements.txt
+
+# Wake word detection (openWakeWord — fully local, open-source, no API key).
+# Uses onnxruntime for inference (already pulled in by piper-tts).
+openwakeword
+
+# Speech-to-text. faster-whisper is a CTranslate2 reimplementation of Whisper:
+# much faster than openai-whisper, CPU-friendly, GPU optional.
+faster-whisper
+# Alternative (swap in if you prefer the reference implementation):
+# openai-whisper
+
+# Text-to-speech. Piper is fully local and needs no API key — good for the MVP.
+piper-tts
+# Online TTS backend (natural neural voices, free, no API key). edge-tts streams
+# MP3, which is decoded to PCM via PyAV (`av`, already pulled in by faster-whisper).
+edge-tts
+
+# Voice Activity Detection (Silero VAD ships as a small Torch model).
+torch
+torchaudio
+
+# Microphone capture / audio playback.
+sounddevice
+
+# Array handling for raw audio buffers.
+numpy
